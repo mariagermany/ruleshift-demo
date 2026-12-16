@@ -19,6 +19,10 @@
     if (typeof value !== 'string') return NaN;
     const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(value);
     if (!m || m[7] === '-00:00' || +m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[4] > 23 || +m[5] > 59 || +(m[6] ?? 0) > 59) return NaN;
+    if (m[7] !== 'Z') {
+      const offsetMinutes = Number(m[7].slice(1, 3)) * 60 + Number(m[7].slice(4));
+      if (offsetMinutes > (m[7][0] === '-' ? 12 : 14) * 60) return NaN;
+    }
     const d = new Date(0);
     d.setUTCFullYear(+m[1], +m[2], 0);
     if (+m[3] > d.getUTCDate()) return NaN;

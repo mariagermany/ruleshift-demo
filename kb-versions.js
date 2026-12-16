@@ -2,6 +2,8 @@
 'use strict';
 const instant=x=>{
  if(typeof x!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d{1,3})?)?(?:Z|[+-]\d\d:\d\d)$/.test(x)||x.endsWith('-00:00'))return NaN;
+ const zone=/([+-])(\d{2}):([0-5]\d)$/.exec(x);
+ if(zone&&Number(zone[2])*60+Number(zone[3])>(zone[1]==='-'?12:14)*60)return NaN;
  const [y,m,d]=x.slice(0,10).split('-').map(Number);
  const calendar=new Date(0);calendar.setUTCFullYear(y,m,0);
  if(m<1||m>12||d<1||d>calendar.getUTCDate()||Number(x.slice(11,13))>23)return NaN;
