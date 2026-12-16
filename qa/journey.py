@@ -104,11 +104,18 @@ def case4(p,l,click,fill,t,st):
     l('#qa-fault').select_option('unnecessary');click('button[type=submit]');report('appeal-qa-inverse',l('#export').is_visible())
     click('[data-example=review]');report('appeal-conflicting-intervals',l('#decision').get_attribute('data-status')=='review' and not l('#export').is_visible())
     for key,c,r,f in [('exactly-30','10:00','10:29','10:30'),('beyond-30','10:00','10:35','10:36'),('bad-order','10:00','09:59','10:01'),('invalid-hour','25:00','10:29','10:30')]:
-      for k,v in zip(['closeAt','returnedAt','firstAgentAt'],(c,r,f)):fill('#'+k,'2026-12-15T'+v+'+03:00')
+      for k,v in zip(['closeAt','returnedAt','firstAgentAt'],(c,r,f)):
+          value='2026-12-15T'+v
+          if v=='25:00':
+              # A native local datetime field rejects impossible hours before they reach the engine.
+              l('#'+k).evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+              assert l('#'+k).input_value()==''
+          else:fill('#'+k,value)
       click('button[type=submit]');report('appeal-'+key,l('#decision').get_attribute('data-status')=='review' and not l('#export').is_visible())
     click('[data-example=short]');l('#transferred').select_option('');click('button[type=submit]');report('appeal-missing-fact',l('#decision').get_attribute('data-status')=='review' and not l('#export').is_visible())
     click('[data-example=short]')
-    for k,v in zip(['closeAt','returnedAt','firstAgentAt'],('10:00','10:05','10:08')):fill('#'+k,'2026-12-15T'+v+'+23:30')
+    for k,v in zip(['closeAt','returnedAt','firstAgentAt'],('10:00','10:05','10:08')):fill('#'+k,'2026-12-15T'+v)
+    fill('#appeal-timezone','+23:30')
     click('button[type=submit]');report('appeal-timezone-guard',l('#decision').get_attribute('data-status')=='review' and not l('#export').is_visible())
     click('button[type=reset]');report('appeal-reset',not l('#outcome').is_visible() and not l('#preview').input_value() and not l('#closeAt').input_value())
     p.get_by_role('navigation').get_by_text('Памятка',exact=True).click();report('appeal-return-to-product',l('#analyze').is_visible() and not st()['runs'])

@@ -31,8 +31,8 @@ button:hover:enabled{filter:brightness(.94)}
 button:disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid #246bb0;outline-offset:3px}
 .decision{display:inline-block;border-radius:.45rem;background:#edf3ee;font-weight:700;margin:.15rem 0 .75rem;padding:.45rem .75rem}
-.decision[data-status="not_required"]{background:#e2f3e9;color:#18543e}
-.decision[data-status="review"]{background:#fff3d7;color:#664b17}
+.decision[data-tone="viable"]{background:#e2f3e9;color:#18543e}
+.decision[data-tone="review"]{background:#fff3d7;color:#664b17}
 dl{margin:.15rem 0 .85rem}
 dl div{border:1px solid #d6ded8;border-radius:.6rem;padding:.65rem}
 dt{font-size:.89rem;color:#4d5c54}
@@ -54,3 +54,57 @@ dd{font-weight:700;margin:.1rem 0 0}
 .entry-header .primary-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:auto;margin:0;padding:0}
 .entry-header .primary-nav a{justify-content:center;white-space:nowrap}
 @media(max-width:600px){.entry-header{display:block;padding:7px 12px 5px}.entry-header .primary-nav{width:100%;margin-top:6px}.entry-header .primary-nav a{padding-inline:2px;font-size:13px}}
+
+/* The decision, what to check and the copy controls form one short reading path. */
+#outcome{scroll-margin-top:.65rem}
+#outcome-title{margin:0 0 .3rem;font-size:1.05rem}
+#outcome .decision{margin:.15rem 0 .3rem}
+#next{margin:.15rem 0 .7rem}
+#evidence{margin:0;padding:.55rem .7rem}
+#evidence h3{margin:0;font-size:.9rem}
+#evidence blockquote{margin:.2rem 0;font-size:.92rem;line-height:1.34}
+#source,#effective{font-size:.8rem;line-height:1.35}
+#export{margin:.5rem 0 0}
+#export .check{margin:.25rem 0}
+#export #copy-status:empty{display:none}
+.outcome-details{border-top:1px solid #d6ded8;margin:.5rem 0 0}
+.outcome-details summary{cursor:pointer;min-height:44px;padding:.6rem 0;font-weight:650}
+.outcome-details :is(dl,ul){margin:.25rem 0 .65rem}
+@media(max-width:480px){
+  #outcome{padding:.7rem}
+  #outcome .decision{font-size:.94rem;padding:.3rem .45rem}
+  #next{font-size:.93rem;line-height:1.4;margin:.15rem 0 .5rem}
+  #evidence{padding:.4rem .5rem}
+  #export .check{font-size:.93rem;line-height:1.3}
+  #copy{width:100%;font-size:.94rem;padding-inline:.3rem}
+}
+.appeal-times{margin-bottom:1rem;min-width:0}
+.appeal-times #appeal-timezone{max-width:14rem}
+.appeal-times input{min-width:0;min-height:44px;font-size:16px}
+.appeal-times input[type="datetime-local"]{max-width:100%;min-inline-size:0}
+#appeal-time-overrides{margin-top:.8rem}
+#appeal-time-overrides summary{cursor:pointer;min-height:44px;display:list-item;padding-block:.5rem}
+#time-input-status:empty{display:none}
+.appeal-times input[aria-invalid="true"]{border-color:#a33b31}
+.appeal-zone-row{display:flex;align-items:center;gap:.55rem}
+.appeal-zone-row label{flex:none}
+.appeal-times .appeal-zone-row #appeal-timezone{width:7rem;margin-top:0}
+.appeal-times #zone-help{margin:.25rem 0 .6rem}
+@media(max-width:659px){
+.appeal-times .appeal-time-grid{gap:.35rem}
+.appeal-time-grid label{display:grid;grid-template-columns:minmax(76px, 32%) minmax(0, 1fr);align-items:center;gap:.38rem;font-size:.875rem;line-height:1.25}
+.appeal-times .appeal-time-grid input{margin-top:0;padding-inline:.3rem}
+}
+@media(min-width:960px){
+.appeal-times .appeal-time-grid,
+.appeal-times + .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.appeal-times{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:.75rem;margin-bottom:.5rem}
+.appeal-times .appeal-zone-row{grid-column:1}
+.appeal-times #zone-help{grid-column:2;margin:0}
+.appeal-times .appeal-time-grid,
+#appeal-time-overrides,#time-input-status{grid-column:1/-1}
+#appeal-time-overrides{margin-top:.2rem}
+.appeal-times + .grid{row-gap:.55rem}
+#appeal-form .actions{margin-top:.75rem}
+
+}
