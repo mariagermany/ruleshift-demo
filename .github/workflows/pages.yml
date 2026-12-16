@@ -4,6 +4,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -15,6 +16,8 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -35,5 +38,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          name: ${{ env.PAGES_ARTIFACT }}
+      - name: Wait for the uploaded artifact to be visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            matches="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$PAGES_ARTIFACT" --method GET --jq '[.artifacts[] | select(.expired == false)] | length' || true)"
+            if [ "$matches" = "1" ]; then exit 0; fi
+            sleep 4
+          done
+          echo "Exactly one live artifact was expected for this attempt" >&2
+          exit 1
       - uses: actions/deploy-pages@v5
         id: deployment
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
