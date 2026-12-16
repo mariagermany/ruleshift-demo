@@ -1,0 +1,39 @@
+name: Publish verified RuleShift demo
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ruleshift-demo-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and stage only the demo
+        run: |
+          node qa/demo-sources-regression.cjs
+          node qa/queue-reset-regression.cjs
+          node qa/timezone-regression.cjs
+          mkdir -p dist
+          for file in .nojekyll index.html kb-versions.js appeals.html appeal-engine.js appeal-ui.css appeal-ui.js; do
+            cp -- "$file" dist/
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v5
+        id: deployment
