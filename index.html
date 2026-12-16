@@ -220,7 +220,7 @@ textarea{border-color:#bdcbc1;scroll-margin-top:16px}
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
     <section id="view-analysis" class="view">
       <div class="heading entry-heading"><div><p class="entry-context">Учебное демо · только вымышленные данные</p><h1>Памятка для смены</h1><p>Сравните правила и подготовьте сообщение для команды.</p></div></div>
-      <div id="shift-start" class="panel entry-start"><div class="form-foot"><div><p class="start-kicker">Старая и новая редакции</p><p class="start-note">Откройте тексты правил ниже, если хотите их изменить.</p></div><div class="start-buttons"><button id="analyze" type="button" class="btn primary editor-only">Сравнить правила</button></div></div><details class="start-meta"><summary>Настройки проверки</summary><div class="field"><label for="data-type">Тип данных</label><select id="data-type"><option value="demo">Учебные, вымышленные</option></select></div><span id="doc-count" class="inline-note"></span></details></div>
+      <div id="shift-start" class="panel entry-start"><div class="form-foot"><div><p class="start-kicker">Старая и новая редакции</p><p class="start-note">Можно сравнить пример или вставить свои редакции.</p></div><div class="start-buttons"><button id="analyze" type="button" class="btn primary editor-only">Сравнить правила</button></div></div><button class="btn text-btn editor-only" id="compare-paste-open" type="button">Вставить свой текст</button><details class="start-meta"><summary>Настройки проверки</summary><div class="field"><label for="data-type">Тип данных</label><select id="data-type"><option value="demo">Учебные, вымышленные</option></select></div><span id="doc-count" class="inline-note"></span></details></div>
       <details class="panel" id="unified-start" aria-label="Учебная очередь"><summary>Учебная очередь</summary><div class="scenario-tools">
 <p>Заявки сохраняются только в браузере. Они не попадают в рабочие системы.</p>
 <div class="button-row"><button type="button" class="btn secondary editor-only" data-queue-demo="L">Заявка по лимиту</button><button type="button" class="btn secondary editor-only" data-queue-demo="K">Заявка на проверку личности</button></div>
@@ -242,7 +242,15 @@ textarea{border-color:#bdcbc1;scroll-margin-top:16px}
         </div>
       </details>
       <div class="steps"><div><b>1</b><span>Сравнить редакции</span></div><i></i><div><b>2</b><span>Проверить цитаты</span></div><i></i><div><b>3</b><span>Подготовить сообщение</span></div></div>
-      <div class="panel form-panel"><div class="panel-title"><div><h2>Тексты правил</h2><p>Можно заменить оба текста своими учебными примерами.</p></div><button class="btn text-btn editor-only" id="restore-example" type="button">Восстановить пример</button></div><div class="form-grid"><div class="field"><label for="old-policy">Старая редакция</label><textarea id="old-policy" spellcheck="false" rows="7"></textarea></div><div class="field"><label for="new-policy">Новая редакция</label><textarea id="new-policy" spellcheck="false" rows="7"></textarea></div></div></div>
+      <div class="panel form-panel"><div class="panel-title"><div><h2>Тексты правил</h2><p>Можно заменить оба текста своими учебными примерами.</p></div><button class="btn text-btn editor-only" id="restore-example" type="button">Восстановить пример</button></div><details class="start-meta" id="compare-paste-details">
+<summary>Вставить обе редакции одним блоком</summary>
+<div class="field"><label for="compare-paste">Было и стало одним блоком</label>
+<p class="detail" id="compare-paste-help">Начните каждую редакцию с заголовка «Было» или «Стало» на отдельной строке. Можно также написать «Старая редакция» и «Новая редакция».</p>
+<textarea id="compare-paste" aria-describedby="compare-paste-help" rows="5" spellcheck="false" placeholder="Было&#10;Заказ можно отменить в течение 60 минут.&#10;&#10;Стало&#10;Заказ можно отменить в течение 30 минут."></textarea></div>
+<button id="compare-paste-apply" class="btn secondary editor-only" type="button">Перенести в поля сравнения</button>
+<p id="compare-paste-status" class="detail" role="status" aria-live="polite"></p>
+</details>
+<div class="form-grid"><div class="field"><label for="old-policy">Старая редакция</label><textarea id="old-policy" spellcheck="false" rows="7"></textarea></div><div class="field"><label for="new-policy">Новая редакция</label><textarea id="new-policy" spellcheck="false" rows="7"></textarea></div></div></div>
       <div id="results-empty" class="empty-results"><div class="empty-icon">⌁</div><h2>Результата пока нет</h2><p>Сравните правила, чтобы открыть черновик памятки.</p></div>
       <section id="results" hidden><div class="result-top"><div><h2 id="result-heading" tabindex="-1">Что изменилось</h2><p id="result-meta"></p></div></div><section id="shift-overview" aria-label="Изменения в регламенте"></section><dialog id="shift-draft" class="panel draft-sheet" aria-labelledby="shift-title" hidden><div id="draft-context" class="step-label"></div><h2 id="shift-title" tabindex="-1">Черновик для чата смены</h2><p class="detail" id="draft-guidance"></p><label for="shift-text">Сообщение команде</label><textarea id="shift-text" rows="8"></textarea><div class="button-row"><button type="button" class="btn primary" id="shift-copy">Скопировать текст</button><button type="button" class="btn secondary" id="shift-close">Закрыть черновик</button></div><p class="detail">Ничего не отправляется автоматически. Заявка редактору базы знаний здесь не создаётся.</p><p id="shift-status" role="status"></p></dialog><details class="run-summary"><summary>Сводка последней проверки</summary><section class="panel" aria-label="Итоги проверки"><div class="panel-title"><h2>Итоги проверки</h2><button id="download-report" type="button" class="btn secondary">Выгрузить CSV</button></div><div id="summary-cards" class="kpi-grid compact"></div></section></details><p class="method-note">Подсветка строится по тексту и числовым значениям. Это детерминированные правила, не LLM-вывод и не доказательство юридического противоречия. Решение принимает сотрудник.</p></section>
     </section>
@@ -268,19 +276,32 @@ textarea{border-color:#bdcbc1;scroll-margin-top:16px}
 .kb-manual-panel #kb-conflict:not([hidden]){margin:8px 0;padding:10px 12px;border:1px solid #b88b40;border-radius:8px;background:#fff7e6;color:#694515;font-size:14px}
 .kb-manual-panel #kb-rows,.kb-manual-panel #kb-version-list{min-width:0;overflow-wrap:anywhere}
 .kb-manual-panel #kb-version-list button{min-height:44px}
+.kb-manual-panel #kb-form-error{color:#831d28;font-weight:650;margin:10px 0 0}.kb-manual-panel [aria-invalid="true"]{border-color:#a9313c;outline-offset:2px}
 .kb-manual-panel #kb-status:not(:empty){margin:8px 0;color:var(--kb-ink);font-weight:650}
 .kb-manual-panel [hidden]{display:none!important}
 @media(max-width:600px){.kb-manual-panel .kb-grid{grid-template-columns:minmax(0,1fr)}.kb-manual-panel .kb-actions .btn{width:100%}}
 </style>
 <h2 id="kb-import-title">Обновить инструкцию</h2>
-<p class="kb-help">Вставьте новый текст, проверьте его и сохраните версию. Рабочие системы не подключены. Не добавляйте клиентские данные.</p>
-<form id="kb-manual">
+<p class="kb-help">Вставьте текст инструкции целиком. Если название, версия и источник уже есть в начале текста, можно вставить их вместе с ним. Только вымышленные данные.</p>
+<form id="kb-manual" novalidate>
   <div class="kb-field">
     <label for="kb-text">Текст инструкции</label>
-    <textarea id="kb-text" rows="5" placeholder="Вставьте весь текст одним блоком" spellcheck="false"></textarea>
+    <textarea id="kb-text" aria-describedby="kb-paste-help" rows="5" placeholder="Вставьте весь текст одним блоком" spellcheck="false"></textarea>
   </div>
+  <details class="kb-disclosure" id="kb-paste-help">
+    <summary>Пример вставки одним блоком</summary>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere">Название: Учебный возврат
+Версия: 2
+Источник: https://example.invalid/wiki/42
+Действует с: 2026-12-01T09:00
+Часовой пояс: +03:00
+Область: Учебные онлайн-заказы
+Текст:
+Проверьте заявление в течение 30 минут.</pre>
+    <p class="kb-help">Если вставляете только текст, реквизиты можно заполнить ниже. Дата и часовой пояс нужны для активации версии.</p>
+  </details>
   <details class="kb-disclosure" id="kb-details">
-    <summary>Название и источник<span>Добавьте данные для сверки. Дату и часовой пояс можно указать позже.</span></summary>
+    <summary>Название и источник<span>Заполните только то, чего нет во вставленном блоке. Без даты и часового пояса версия сохранится, но её нельзя активировать.</span></summary>
     <div class="kb-grid">
       <div class="kb-field">
         <label for="kb-title">Название инструкции</label>
@@ -309,6 +330,7 @@ textarea{border-color:#bdcbc1;scroll-margin-top:16px}
     </div>
   </details>
   <div class="kb-actions"><button type="submit" class="btn primary editor-only" id="kb-check">Проверить текст</button></div>
+  <p id="kb-form-error" role="alert" hidden></p>
 </form>
 <div id="kb-preview" hidden aria-labelledby="kb-preview-title" tabindex="-1">
   <h3 id="kb-preview-title">Проверьте перед сохранением</h3>
@@ -322,7 +344,7 @@ textarea{border-color:#bdcbc1;scroll-margin-top:16px}
 </div>
 <p id="kb-status" role="status" aria-live="polite"></p>
 <details class="kb-disclosure">
-  <summary>Загрузить из файла</summary>
+  <summary>Загрузить из файла</summary><button type="button" class="btn secondary" id="kb-sample-json">Скачать пример JSON</button>
   <div class="kb-field"><label for="kb-file">Файл с инструкциями</label><input type="file" id="kb-file" accept=".json,application/json"></div>
 </details>
 <section aria-labelledby="kb-versions-title">
@@ -769,8 +791,6 @@ function renderShift(run){
 function pendingDraftReason(run,index){
  if(!run)return 'Сначала запустите проверку.';
  try{if(staleStorage())return staleTabMessage;}catch{return 'Хранилище недоступно. Не удалось сверить текущую памятку.';}
- if(role!=='editor'&&(passportMissing(change.passport).length||passportDrafts.has(passportDraftKey(run,index))))
-   return {text:'',hint:'Для уточнения условий переключитесь в режим редактора.'};
  if(el('old-policy').value.trim()!==run.oldPolicy||el('new-policy').value.trim()!==run.newPolicy)return 'Редакции изменились. Запустите проверку снова.';
  if(passportDrafts.has(passportDraftKey(run,index)))return 'Сохраните изменения в паспорте перед копированием.';
  return '';
@@ -778,6 +798,8 @@ function pendingDraftReason(run,index){
 function nextAction(run,index){
  const change=run?.changes[index];
  if(!change?.updated)return {text:'',hint:'Правило удалено. Новый порядок не указан.'};
+ if(role!=='editor'&&(passportMissing(change.passport||{}).length||passportDrafts.has(passportDraftKey(run,index))))
+   return {text:'',hint:'Для уточнения условий переключитесь в режим редактора.'};
  try{if(staleStorage())return {text:'Обновить страницу',hint:staleTabMessage,kind:'reload'};}
  catch{return {text:'',hint:'Хранилище недоступно. Не удалось сверить памятку.'};}
  if(el('old-policy').value.trim()!==run.oldPolicy||el('new-policy').value.trim()!==run.newPolicy)
@@ -830,16 +852,28 @@ function openDraft(index){
  const matches=outdatedFor(run,change);
  const docs=[...new Set(matches.map(f=>f.docTitle))];
  const passport=change.passport||{},missing=passportMissing(passport),pending=pendingDraftReason(run,index),ready=!pending&&!missing.length;
- const text=pending?[pending]:ready?['Коллеги, обновление перед сменой.','','Когда действует: '+passportTime(passport),
-   'Для кого: '+passport.scope,'Переход и исключения: '+passport.transition,'',
-   'Как работаем теперь для указанных случаев: '+change.updated,
-   ...(change.old?['Раньше: '+change.old]:[]),'',
-   ...(docs.length?['Не копируйте прежнюю формулировку из этих материалов, пока их не обновили:',...docs.map(title=>'• '+title),'']:[]),
-   'Источник: '+passport.source]:['Требуется уточнение. Это не инструкция для смены.','','Проверьте в первоисточнике: '+missing.join('; ')+'.',
-   ...(hasFact(passport.source)?['Источник для сверки: '+passport.source]:[]),'Пока условия не подтверждены, не применяйте черновик как новое правило.'];
+ const text=pending?[pending]:ready?[
+   'Что изменилось',
+   '• Новая редакция действует с '+passportTime(passport),
+   ...(change.old?['• Раньше действовало это правило',change.old]:['• Добавили новое правило']),
+   '',
+   'Как отвечать',
+   change.updated,
+   '• К каким обращениям относится',
+   passport.scope,
+   '• Переходный порядок и исключения',
+   passport.transition,
+   '',
+   'Когда уточнить',
+   '• Если неясно, относится ли обращение к этому правилу или есть ли исключение, сверьтесь с источником перед ответом.',
+   ...(docs.length?['• Пока не обновили эти материалы, не копируйте из них прежнее правило.',...docs.map(title=>'  • '+title)]:[]),
+   '• Источник правила',
+   passport.source
+ ]:['Требуется уточнение. Это не инструкция для смены.','','Что нужно проверить в первоисточнике',...missing.map(item=>'• '+item),
+   ...(hasFact(passport.source)?['','Источник для сверки',passport.source]:[]),'','Пока условия не подтверждены, не применяйте черновик как новое правило.'];
  draftContext={index,ready};el('shift-text').value=text.join('\n');
- el('shift-text').readOnly=!ready;el('shift-copy').disabled=!ready;
- el('draft-guidance').textContent=pending|| (ready?'Сверьте условия и при необходимости поправьте текст перед копированием.':'Копирование недоступно до уточнения условий. Закройте окно и заполните паспорт изменения.');
+ el('shift-text').readOnly=!ready||role!=='editor';el('shift-copy').disabled=!ready;
+ el('draft-guidance').textContent=pending|| (ready?(role==='editor'?'Сверьте три блока. Текст можно поправить перед копированием.':'Сверьте три блока перед копированием.'):'Копирование недоступно до уточнения условий. Закройте окно и заполните паспорт изменения.');
  el('draft-context').textContent='Изменение '+(index+1)+' из '+run.changes.length;
  const sheet=el('shift-draft');sheet.hidden=false;if(typeof sheet.showModal==='function'&&!sheet.open)sheet.showModal();
  el('shift-status').textContent='';el('shift-title').focus();
@@ -852,7 +886,7 @@ async function copyDraft(){
  let copied=false;
  try {await navigator.clipboard.writeText(input.value);copied=true;}
  catch {input.focus();input.select();}
- status.textContent=copied?'Скопировано. Вставьте сообщение в чат смены сами.':'Текст выделен. Нажмите Ctrl+C или выберите «Скопировать».';
+ status.textContent=copied?'Скопировано. Вставьте сообщение в чат смены сами.':'Текст выделен. Выберите «Скопировать» или используйте сочетание клавиш для копирования.';
 }
 const rehearsalKey = 'ruleshift_public_demo_queue_v1';
 const rehearsalFixtures = Object.freeze({
@@ -932,7 +966,7 @@ el('queue-dialog').addEventListener('close',()=>{rehearsalDraft=null;});
 
 
 const importMaxBytes=512*1024, importMaxRows=30;
-let importPreview=null, importAttempt=0;
+let importPreview=null, importAttempt=0, manualKnowledgePreview=false;
 function parseKnowledgeFile(raw){
  const data=JSON.parse(raw);
  if(!data||data.format!=='ruleshift-kb-v1'||!Array.isArray(data.pages)||!data.pages.length||data.pages.length>importMaxRows)throw Error('Нужен JSON RuleShift с 1–30 страницами.');
@@ -947,7 +981,7 @@ function kbVersions(state=store){
  return Array.isArray(state.kbVersions)?state.kbVersions:[];
 }
 function resetKnowledgePreview(){
- importAttempt++;importPreview=null;el('kb-confirm').disabled=true;
+ importAttempt++;importPreview=null;manualKnowledgePreview=false;el('kb-confirm').disabled=true;
  el('kb-rows').replaceChildren();el('kb-preview').hidden=true;
 }
 function reviewKnowledgePages(pages){
@@ -979,17 +1013,105 @@ function showKnowledgePreview(pages){
  });
  el('kb-preview').hidden=false;
  el('kb-confirm').disabled=decisions.includes('conflict')||!decisions.includes('new');
- el('kb-status').textContent=decisions.includes('conflict')?'Проверьте поля и номер версии. Ничего не сохранено.':'Предпросмотр. Ничего не сохранено.';
+ el('kb-status').textContent=decisions.includes('conflict')?'Эта запись не прошла проверку или у версии с таким источником уже другое содержание. Ничего не сохранено.':'Предпросмотр. Ничего не сохранено.';
+}
+const kbHeaderFields=new Map([
+ ['Название','title'],['Версия','version'],['Источник','sourceUrl'],['Действует с','effective'],['Часовой пояс','zone'],['Область','scope']
+]);
+function parseKnowledgeBlock(raw){
+ const lines=raw.replace(/\r\n?/g,'\n').split('\n');
+ const start=lines.findIndex(line=>line.trim());
+ if(!raw.trim()||start<0)return {text:raw};
+ const first=lines[start].match(/^([^:]+):\s*/);
+ if(!first||!kbHeaderFields.has(first[1].trim()))return {text:raw};
+ const end=lines.findIndex((line,i)=>i>start&&/^Текст:\s*/.test(line));
+ if(end<0){
+   const keys=[];
+   for(const line of lines.slice(start)){
+     if(!line.trim())continue;
+     const field=line.match(/^([^:]+):/);
+     if(!field||!kbHeaderFields.has(field[1].trim()))break;
+     keys.push(field[1].trim());
+   }
+   if(keys.length>=2)return {error:'После подписей добавьте строку «Текст:» и саму инструкцию.'};
+   return {text:raw};
+ }
+ const result={};
+ for(const line of lines.slice(start,end)){
+   if(!line.trim())continue;
+   const part=line.match(/^([^:]+):\s*(.*)$/);
+   const field=part&&kbHeaderFields.get(part[1].trim());
+   if(!field||Object.hasOwn(result,field))return {error:'Проверьте заголовок блока. Используйте каждую подпись один раз или вставьте только текст инструкции.'};
+   result[field]=part[2].trim();
+ }
+ result.text=[lines[end].replace(/^Текст:\s*/,''),...lines.slice(end+1)].join('\n').trim();
+ return result;
+}
+function clearKnowledgeFieldError(){
+ const error=el('kb-form-error');
+ if(error.hidden)return;
+ error.hidden=true;error.textContent='';
+ for(const field of el('kb-manual').querySelectorAll('[aria-invalid="true"]')){
+   field.removeAttribute('aria-invalid');
+   const refs=(field.getAttribute('aria-describedby')||'').split(' ').filter(x=>x&&x!=='kb-form-error');
+   if(refs.length)field.setAttribute('aria-describedby',refs.join(' '));else field.removeAttribute('aria-describedby');
+ }
+}
+function knowledgeFieldError(id,message){
+ const field=el(id), error=el('kb-form-error');
+ field.closest('details')?.setAttribute('open','');
+ field.setAttribute('aria-invalid','true');
+ const refs=new Set((field.getAttribute('aria-describedby')||'').split(' ').filter(Boolean));
+ refs.add('kb-form-error');field.setAttribute('aria-describedby',[...refs].join(' '));
+ field.after(error);error.hidden=false;error.textContent=message;
+ field.focus();
 }
 function onManualKnowledge(e){
- e.preventDefault();if(role!=='editor')return;
- resetKnowledgePreview();
- const effective=el('kb-effective').value, zone=el('kb-zone').value.trim().toUpperCase().replace(/^UTC(?=.)/,'');
- if(Boolean(effective)!==Boolean(zone)){el('kb-status').textContent='Укажите дату и часовой пояс вместе или оставьте оба поля пустыми.';return;}
- const page={title:el('kb-title').value.trim(),text:el('kb-text').value.trim(),version:el('kb-version').value.trim(),sourceUrl:el('kb-source-url').value.trim(),effectiveFrom:effective?effective+(zone==='UTC'?'Z':zone):'',scope:el('kb-scope').value.trim()};
- if(Object.values(page).some(v=>v.includes('\0'))){el('kb-status').textContent='Удалите непечатаемые символы из инструкции.';return;}
- showKnowledgePreview([page]);
+ e.preventDefault();
+ if(role!=='editor')return;
+ resetKnowledgePreview();clearKnowledgeFieldError();el('kb-status').textContent='';
+ if(el('kb-effective').validity.badInput)return knowledgeFieldError('kb-effective','Проверьте дату и время.');
+ const parsed=parseKnowledgeBlock(el('kb-text').value);
+ if(parsed.error)return knowledgeFieldError('kb-text',parsed.error);
+ const choices=[
+   ['kb-title','title','название'],['kb-version','version','версия'],['kb-source-url','sourceUrl','ссылка на источник'],
+   ['kb-effective','effective','дата и время'],['kb-zone','zone','часовой пояс'],['kb-scope','scope','область действия']
+ ];
+ for(const [id,key,label] of choices){
+   const manual=el(id).value.trim();
+   const given=parsed[key];
+   const normalize=v=>key==='zone'?v.toUpperCase().replace(/^UTC(?=[+-])/,'').replace(/^(?:UTC|Z)$/,'+00:00'):v;
+   if(manual&&given&&normalize(manual)!==normalize(given))return knowledgeFieldError(id,'Не совпадает '+label+'. Сверьте значение с источником. Исправьте его в блоке или очистите дополнительное поле.');
+ }
+ const get=(id,key)=>el(id).value.trim()||parsed[key]||'';
+ const invalidParsed=(id,key,message)=>parsed[key]&&!el(id).value.trim()
+   ?knowledgeFieldError('kb-text',message+' Исправьте значение во вставленном блоке.')
+   :knowledgeFieldError(id,message);
+ const effective=get('kb-effective','effective'), zone=get('kb-zone','zone').toUpperCase().replace(/^UTC(?=[+-])/,'');
+ const page={title:get('kb-title','title'),text:parsed.text.trim(),version:get('kb-version','version'),sourceUrl:get('kb-source-url','sourceUrl'),effectiveFrom:effective?effective+(['UTC','Z'].includes(zone)?'Z':zone):'',scope:get('kb-scope','scope')};
+ const fields=[
+   ['kb-text',page.text,16000,'Вставьте текст инструкции.'],
+   ['kb-title',page.title,120,'Укажите название инструкции.'],
+   ['kb-version',page.version,80,'Укажите номер или название версии.'],
+   ['kb-source-url',page.sourceUrl,2048,'Укажите ссылку на источник.'],
+   ['kb-scope',page.scope,240,'']
+ ];
+ for(const [id,value,limit,missing] of fields){
+   if(!value&&missing)return knowledgeFieldError(id,missing);
+   if(value.includes('\0'))return knowledgeFieldError(id,'Удалите непечатаемые символы из этого поля.');
+   if(value.length>limit)return knowledgeFieldError(id,'Сократите это поле до '+limit+' символов.');
+ }
+ let source;try{source=new URL(page.sourceUrl);}catch{}
+ if(!source||source.protocol!=='https:'||source.username||source.password||source.search||source.hash)return invalidParsed('kb-source-url','sourceUrl','Укажите полную HTTPS-ссылку без параметров, якоря и данных для входа.');
+ if(effective&&!zone)return knowledgeFieldError('kb-zone','Укажите часовой пояс или оставьте дату и часовой пояс пустыми.');
+ if(zone&&!effective)return knowledgeFieldError('kb-effective','Укажите дату и время или оставьте дату и часовой пояс пустыми.');
+ if(effective&&!validEffective(effective))return invalidParsed('kb-effective','effective','Проверьте дату и время. В блоке используйте формат ГГГГ-ММ-ДДTчч:мм.');
+ if(zone&&!['UTC','Z'].includes(zone)&&(!/^[+-]\d\d:[0-5]\d$/.test(zone)||!validZone('UTC'+zone)))return invalidParsed('kb-zone','zone','Укажите действительный часовой пояс, например +03:00 или UTC.');
+ showKnowledgePreview([page]);manualKnowledgePreview=true;
 }
+const kbSample={format:'ruleshift-kb-v1',pages:[{title:'Учебный возврат',text:'Проверьте заявление в течение 30 минут.',version:'2',sourceUrl:'https://example.invalid/wiki/42',effectiveFrom:'2026-12-01T09:00+03:00',scope:'Учебные онлайн-заказы'}]};
+el('kb-sample-json').addEventListener('click',()=>exportFile(JSON.stringify(kbSample,null,2),'ruleshift-kb-example.json','application/json'));
+el('kb-manual').addEventListener('input',clearKnowledgeFieldError);
 async function onKnowledgeFile(){
  resetKnowledgePreview();
  const current=importAttempt,file=el('kb-file').files[0],status=el('kb-status');
@@ -1006,6 +1128,7 @@ function commitKnowledgePreview(){
  if(result.decisions.includes('conflict')||!result.decisions.includes('new')){el('kb-status').textContent='Сохранение остановлено. Повторите предпросмотр.';return;}
  const count=result.decisions.filter(d=>d==='new').length;
  if(!saveAction(s=>{s.kbVersions=result.simulated;},'knowledge_version_saved',String(count))){el('kb-status').textContent='Версия не сохранена.';return;}
+ if(manualKnowledgePreview){el('kb-manual').reset();clearKnowledgeFieldError();}
  resetKnowledgePreview();el('kb-file').value='';el('kb-status').textContent='Сохранено локально версий: '+count+'. Они не участвуют в анализе до активации.';
 }
 function renderKnowledgeVersions(){
@@ -1061,7 +1184,57 @@ function fillStoredPolicies(){
  el('old-policy').value=prev?.oldPolicy??EXAMPLE_OLD;
  el('new-policy').value=prev?.newPolicy??EXAMPLE_NEW;
 }
+function parseComparePaste(text){
+ const labels={old:'Было',new:'Стало'};
+ const sections=new Map();
+ let current=null;
+ for(const line of text.split(/\r\n?|\n/)){
+   const match=line.match(/^\s*(было|стало|старая редакция|новая редакция)(?:\s*:\s*(.*))?\s*$/iu);
+   if(match){
+     const key=/^(было|старая редакция)$/iu.test(match[1])?'old':'new';
+     if(sections.has(key))throw Error('Заголовок «'+labels[key]+'» повторяется. Оставьте его один раз.');
+     current=[];
+     if(match[2])current.push(match[2]);
+     sections.set(key,current);
+   }else if(current)current.push(line);
+   else if(line.trim())throw Error('Начните блок с отдельного заголовка «Было» или «Стало».');
+ }
+ const missing=Object.keys(labels).filter(key=>!sections.has(key));
+ if(missing.length)throw Error('Добавьте '+(missing.length===2?'заголовки ':'заголовок ')+missing.map(key=>'«'+labels[key]+'»').join(' и ')+'.');
+ const parsed={old:sections.get('old').join('\n').trim(),new:sections.get('new').join('\n').trim()};
+ const empty=Object.keys(labels).find(key=>!parsed[key]);
+ if(empty)throw Error('Добавьте текст под заголовком «'+labels[empty]+'».');
+ return parsed;
+}
+function applyComparePaste(){
+ if(role!=='editor')return;
+ const input=el('compare-paste'),status=el('compare-paste-status');
+ let parsed;
+ try{parsed=parseComparePaste(input.value);}
+ catch(error){status.textContent=error.message;input.setAttribute('aria-invalid','true');input.focus();return;}
+ input.removeAttribute('aria-invalid');
+ const old=el('old-policy'),updated=el('new-policy');
+ const demoPair=old.value===EXAMPLE_OLD&&updated.value===EXAMPLE_NEW;
+ if(!demoPair&&((old.value.trim()&&old.value.trim()!==parsed.old)||(updated.value.trim()&&updated.value.trim()!==parsed.new))
+    &&!confirm('Заменить тексты в полях сравнения вставленными редакциями?')){
+   status.textContent='Поля сравнения не изменились.';return;
+ }
+ old.value=parsed.old;updated.value=parsed.new;
+ updateNextActions();
+ status.textContent='Обе редакции перенесены. Нажмите «Сравнить правила», чтобы проверить их.';
+ el('analyze').focus();
+}
 function initialize(){
+ el('compare-paste-apply').addEventListener('click',applyComparePaste);
+ el('compare-paste-open').addEventListener('click',()=>{
+   el('compare-paste-details').open=true;
+   el('compare-paste').focus();
+ });
+ el('role').addEventListener('change',event=>{el('compare-paste').readOnly=event.target.value==='viewer';});
+ el('compare-paste').addEventListener('input',event=>{
+   event.target.removeAttribute('aria-invalid');
+   el('compare-paste-status').textContent='';
+ });
  ['old-policy','new-policy'].forEach(id=>el(id).addEventListener('input',updateNextActions));
  window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)updateNextActions();});
 el('kb-manual').addEventListener('submit',onManualKnowledge);el('kb-manual').addEventListener('input',resetKnowledgePreview);el('kb-version-list').addEventListener('click',e=>{const b=e.target.closest('[data-kb-active]');if(b&&!b.disabled)activateKnowledgeVersion(b.dataset.kbActive);});el('kb-file').addEventListener('change',onKnowledgeFile);el('kb-confirm').addEventListener('click',commitKnowledgePreview);el('kb-cancel').addEventListener('click',()=>{resetKnowledgePreview();el('kb-file').value='';el('kb-status').textContent='Импорт отменён.';});el('role').addEventListener('change',resetKnowledgePreview);

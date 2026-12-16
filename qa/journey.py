@@ -62,19 +62,24 @@ def case1(p,l,click,fill,t,st):
 def case2(p,l,click,fill,t,st):
     click('[data-view=documents]');click('#kb-details summary')
     first={'text':'Самостоятельная отмена оплаченного заказа доступна в течение 60 минут после оплаты.','title':'Новый учебный пример','source-url':'https://example.invalid/wiki/42','scope':'Только вымышленные заказы','version':'v1','effective':'2026-12-01T09:00','zone':'+03:00'}
-    for k,v in first.items():fill('#kb-'+k,v)
+    def fill_kb(values):
+        if not l('#kb-details').evaluate('e=>e.open'):click('#kb-details summary')
+        for k,v in values.items():fill('#kb-'+k,v)
+    fill_kb(first)
     click('#kb-check');report('kb-preview-not-persisted',not st().get('kbVersions') and not l('#kb-confirm').is_disabled())
     fill('#kb-title','Уточнённая инструкция');report('kb-edit-invalidates-preview',not l('#kb-preview').is_visible());fill('#kb-title',first['title']);click('#kb-check');click('#kb-confirm')
     report('kb-before-activation',len(st()['documents'])==5 and st()['kbVersions'][0]['status']=='pending')
     click('[data-kb-active]'); report('kb-active-inclusive',len(st()['documents'])==6 and st()['kbVersions'][0]['status']=='active')
-    click('#kb-check');report('kb-duplicate-blocked',l('#kb-confirm').is_disabled())
-    fill('#kb-text','Отмена оплаченного заказа доступна в течение 20 минут.');click('#kb-check');report('kb-same-version-change-blocked',l('#kb-confirm').is_disabled() and st()['documents'][-1]['body']==first['text'])
+    fill_kb(first)
+    click('#kb-check');report('kb-duplicate-blocked',l('#kb-preview').is_visible() and l('#kb-confirm').is_disabled() and 'уже сохранена' in t('#kb-rows'))
+    revised='Отмена оплаченного заказа доступна в течение 20 минут.'
+    fill('#kb-text',revised);click('#kb-check');report('kb-same-version-change-blocked',l('#kb-preview').is_visible() and l('#kb-confirm').is_disabled() and 'Конфликт' in t('#kb-rows') and st()['documents'][-1]['body']==first['text'])
     click('#kb-cancel');click('[data-view=analysis]');click('#analyze');report('kb-active-matches',st()['runs'][0]['scanned']==6 and any(x['docTitle']==first['title'] and x['kind']=='old_value' for x in st()['runs'][0]['findings']))
-    click('[data-view=documents]');fill('#kb-version','v2');fill('#kb-effective','2026-12-02T09:00');click('#kb-check');click('#kb-confirm');click('[data-kb-active]');s=st()
+    click('[data-view=documents]');fill_kb({**first,'text':revised,'version':'v2','effective':'2026-12-02T09:00'});click('#kb-check');click('#kb-confirm');click('[data-kb-active]');s=st()
     report('kb-revision-v1-archived-v2-active',len(s['documents'])==6 and [k['status'] for k in s['kbVersions']]==['archived','active'] and s['documents'][-1]['sourceVersion']=='v2')
     report('kb-historical-snapshot-preserved',s['runs'][0]['corpus'][-1]['body']==first['text'])
     click('[data-view=analysis]');click('#analyze');report('kb-changed-must-reanalyze',len(st()['runs'])==2 and st()['runs'][0]['corpus'][-1]['sourceVersion']=='v2')
-    click('[data-view=documents]');fill('#kb-version','v3');fill('#kb-effective','2099-12-02T09:00');click('#kb-check');click('#kb-confirm');click('[data-kb-active]');report('kb-future-blocked',st()['kbVersions'][-1]['status']=='pending' and len(st()['documents'])==6)
+    click('[data-view=documents]');fill_kb({**first,'text':revised,'version':'v3','effective':'2099-12-02T09:00'});click('#kb-check');click('#kb-confirm');click('[data-kb-active]');report('kb-future-blocked',st()['kbVersions'][-1]['status']=='pending' and len(st()['documents'])==6)
     p.reload();click('[data-view=documents]');report('kb-persistence-after-reload',[v['status'] for v in st()['kbVersions']]==['archived','active','pending'])
 def case3(p,l,click,fill,t,st):
     click('[data-view=documents]');click('.kb-disclosure:has(#kb-file)>summary')
