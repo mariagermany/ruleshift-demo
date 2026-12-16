@@ -19,13 +19,18 @@ try:
             except Exception:
                 time.sleep(.1)
         page.on('dialog',lambda d:d.accept())
+        def show_view(name):
+            control=page.locator('[data-view='+name+']').first
+            if not control.is_visible():
+                page.locator('.secondary-nav summary').click()
+            control.click()
         page.locator('#analyze').click()
-        page.locator('[data-view=metrics]').click()
+        show_view('metrics')
         page.locator('#verify-metrics').click()
         assert 'Сверка пройдена' in page.locator('#audit-result').text_content()
-        page.locator('[data-view=about]').click()
+        show_view('about')
         page.locator('#reset-data').click()
-        page.locator('[data-view=metrics]').click()
+        show_view('metrics')
         assert page.locator('#audit-result').text_content()=='', page.locator('#audit-result').text_content()
         page.locator('#verify-metrics').click()
         assert 'Запусков пока нет' in page.locator('#audit-result').text_content()

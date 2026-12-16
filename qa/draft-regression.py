@@ -38,16 +38,17 @@ try:
         page.locator('#shift-close').click()
         page.locator('#transition-0').fill('')
         page.locator('[data-shift]').click()
-        check("Unsaved passport blocks stale copy",lambda: expect(page.locator('#shift-copy').is_enabled(),False))
-        page.locator('#shift-close').click()
+        check("Unsaved passport blocks stale copy and focuses Save",lambda: expect(
+            not page.locator('#shift-draft').is_visible() and not page.locator('#shift-copy').is_visible() and
+            page.evaluate("document.activeElement.matches('form[data-passport] button[type=submit]')"),True))
         page.locator('[data-status=outdated]').first.click()
         check("Review preserves unsaved transition",lambda: expect(page.locator('#transition-0').input_value(),''))
         page.reload()
         page.locator('#new-policy').fill('Самостоятельная отмена оплаченного заказа доступна в течение 10 минут после оплаты.')
         page.locator('[data-shift]').click()
-        check("Unsaved policy blocks stale copy",lambda: expect(page.locator('#shift-copy').is_enabled(),False))
-        page.locator('#shift-close').click()
-        page.locator('#analyze').click()
+        check("Edited policy is compared without copying the old memo",lambda: expect(
+            not page.locator('#shift-draft').is_visible() and not page.locator('#shift-copy').is_visible() and
+            "10 минут" in page.locator('.shift-diff').first.text_content(),True))
         page.reload()
         check("After reload restored input matches the new saved run",lambda: expect('10 минут' in page.locator('#new-policy').input_value(),True))
         if failures:

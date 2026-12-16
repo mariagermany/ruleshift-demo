@@ -28,7 +28,7 @@
 .review-progress{margin:0;color:#334e60;font-size:13px;font-weight:650}
 .review-meter progress{width:min(125px,100%);height:8px;accent-color:#20795e}
 .review-reason{margin:8px 0 0;font-size:13px;color:#435c6a}.review-reason summary,.run-summary summary{cursor:pointer}
-.draft-step{margin:0;background:#f3f9f6}.draft-step .btn{margin:6px 0}
+.draft-step{margin:0;background:#f3f9f6}.change-card>.next-action{border-top:0;border-bottom:1px solid #d7e1e4;padding-block:8px}.change-card>.next-action [hidden]{display:none}.change-card>.next-action p{margin:2px 0}.next-action>.step-label{display:block}.draft-step .btn{margin:6px 0}
 .run-summary{margin:18px 0;color:#3b5360;font-size:13px}.run-summary .kpi-grid{margin-top:12px}
 dialog.draft-sheet{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 24px));max-height:90vh;max-height:90dvh;overflow:auto;color:#23384a;box-shadow:0 12px 55px #14283b40}
 .draft-sheet::backdrop{background:rgb(16 30 40 / .56)}.draft-sheet h2{margin-top:5px}
@@ -39,6 +39,39 @@ dialog.draft-sheet{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% 
 @media(max-width:560px){.topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,126px);height:auto;min-height:60px}.top-controls{min-width:0}.topbar .small-label{display:none}.top-controls select{min-width:0;width:100%}.topbar>div:first-child{overflow-wrap:anywhere}}
 .form-panel .form-foot{margin-bottom:16px}#analyze,.draft-step [data-shift]{min-height:44px}@media(max-width:760px){#old-policy,#new-policy{font-size:16px}}#results{scroll-margin-top:76px}
 #shift-start{padding:13px 16px}#shift-start .form-foot .field{min-width:0}@media(max-width:760px){#shift-start .form-foot{display:flex;align-items:flex-end;gap:8px}#shift-start .form-foot .field{margin:0;flex:1}#shift-start .form-actions{flex:1}#shift-start #analyze{width:100%}#shift-start select{font-size:16px}}
+
+/* Primary destinations share a compact, touch-friendly pattern. */
+.primary-nav{display:grid;gap:4px}
+.primary-nav .nav-btn,.primary-nav a{display:flex;align-items:center;min-height:44px;padding:7px 10px;border:0;border-radius:9px;background:transparent;color:#d6e8e0;text-align:left;text-decoration:none;font:650 14px/1.25 system-ui,sans-serif}
+.primary-nav [aria-current="page"],.primary-nav .active{color:#17392d;background:#e0f2e8}
+.primary-nav :is(a,button):hover{color:#17392d;background:#edf7f2}
+.primary-nav :is(a,button):focus-visible{outline:3px solid #80d2b0;outline-offset:-3px}
+
+.sidebar .secondary-nav{margin-top:12px}
+.secondary-nav summary{cursor:pointer;min-height:44px;display:list-item;padding:11px 10px;color:#d6e8e0;font-size:14px}
+.secondary-nav .nav-btn{width:100%;min-height:44px}
+.secondary-nav label{display:block;padding:8px 10px 4px;color:#d6e8e0;font-size:13px}
+.secondary-nav select{font-size:16px}
+.entry-context{color:#416052;margin:0;font-size:13px}
+#shift-start.entry-start .form-foot{display:grid;gap:12px;align-items:initial}
+#shift-start.entry-start .start-buttons{margin:0}
+#shift-start.entry-start .start-buttons .btn{min-height:48px}
+#view-analysis .entry-heading{margin-bottom:12px}
+#view-analysis .entry-heading h1{margin:0 0 6px}
+#view-analysis .entry-heading p{margin:0}
+@media(max-width:900px){
+.sidebar{padding:7px 12px 5px;height:auto}
+.sidebar .brand{display:flex;padding:0;gap:7px}
+.sidebar .brand-mark,.sidebar .brand small,.sidebar .workspace,.sidebar .sidebar-bottom{display:none}
+.sidebar .brand strong{font-size:16px}
+.sidebar .primary-nav{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
+.sidebar .primary-nav .nav-btn,.sidebar .primary-nav a{justify-content:center;padding-inline:2px;font-size:13px;white-space:nowrap}
+.sidebar .secondary-nav{margin-top:3px}
+.secondary-nav summary{padding:8px 4px;min-height:38px}
+#view-analysis .entry-heading h1{font-size:clamp(23px,5.5vw,30px);line-height:1.15}
+#shift-start.entry-start .start-buttons{display:block}
+#shift-start.entry-start #analyze{width:100%}
+}
 </style>
 
 <style>
@@ -170,23 +203,27 @@ textarea{border-color:#bdcbc1;scroll-margin-top:16px}
   <aside class="sidebar" aria-label="Основная навигация">
     <div class="brand"><div class="brand-mark">R<span>↗</span></div><div><strong>RuleShift</strong><small>Помощник руководителя смены</small></div></div>
     <div class="workspace">Учебный проект · ВШЭ<br><span>Прототип для смены · 0.1</span></div>
-    <nav class="side-nav" aria-label="Разделы">
-      <button class="nav-btn active" data-view="analysis"><span>01</span> Проверка регламента</button>
-      <button class="nav-btn" data-view="documents"><span>02</span> База инструкций</button>
-      <button class="nav-btn" data-view="metrics"><span>03</span> Метрики и события</button>
-      <button class="nav-btn" data-view="about"><span>04</span> О прототипе</button>
+    <nav class="side-nav primary-nav" aria-label="Разделы RuleShift">
+      <button type="button" class="nav-btn active" data-view="analysis" aria-current="page">Памятка</button>
+      <button type="button" class="nav-btn" data-view="documents">Инструкции</button>
+      <a href="appeals.html">Апелляции</a>
     </nav>
+    <details class="secondary-nav"><summary>Ещё</summary>
+      <button type="button" class="nav-btn" data-view="metrics">Метрики и события</button>
+      <button type="button" class="nav-btn" data-view="about">О прототипе</button>
+      <label for="role">Режим доступа</label><select id="role" aria-label="Режим доступа"><option value="editor">Редактор (демо)</option><option value="viewer">Наблюдатель (демо)</option></select>
+    </details>
     <div class="sidebar-bottom"><div class="sidebar-help"><strong>Только учебные данные</strong><p>Не загружайте конфиденциальные документы. Данные хранятся в текущем браузере.</p></div><div class="sidebar-foot">Разработка с помощью ИИ · без внешнего API</div></div>
   </aside>
   <main class="main">
-    <header class="topbar"><div><span class="online-dot"></span> Рабочее пространство <span class="slash">/</span> <span id="breadcrumb">Проверка регламента</span></div><div class="top-controls"><label class="small-label" for="role">Режим:</label><select id="role" aria-label="Режим доступа"><option value="editor">Редактор (демо)</option><option value="viewer">Наблюдатель (демо)</option></select></div></header>
+    <span id="breadcrumb" hidden>Памятка</span>
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
     <section id="view-analysis" class="view">
-      <div class="heading"><div><div class="eyebrow">Перед сменой</div><h1>Подготовить памятку для смены</h1><p>Проверьте, что изменилось и как теперь отвечать клиентам.</p></div><span class="pill">Учебный режим</span></div>
-      <div id="shift-start" class="panel"><div class="form-foot"><div><p class="start-kicker">Учебный пример с отменой заказа</p><p class="start-note">Срок изменился с 60 до 30 минут. Оба правила уже заполнены. Ничего не отправляется автоматически.</p></div><div class="start-buttons"><button id="analyze" type="button" class="btn primary editor-only">Сравнить правила</button></div></div><details class="start-meta"><summary>Настройки проверки</summary><div class="field"><label for="data-type">Тип данных</label><select id="data-type"><option value="demo">Учебные, вымышленные</option></select></div><span id="doc-count" class="inline-note"></span></details></div>
-      <p class="detail">Учебное демо. Только вымышленные данные.</p><details class="panel" id="unified-start" aria-label="Другие учебные задачи"><summary>Другие учебные задачи</summary><div class="scenario-tools">
-<p>Две отдельные задачи. Подготовить заявку в очередь или проверить спорную оценку QA. Здесь нет подключения к рабочим системам.</p>
-<div class="button-row"><button type="button" class="btn secondary editor-only" data-queue-demo="L">Заявка по лимиту</button><button type="button" class="btn secondary editor-only" data-queue-demo="K">Заявка на проверку личности</button><a class="btn secondary" href="appeals.html">Проверить оценку QA</a></div>
+      <div class="heading entry-heading"><div><p class="entry-context">Учебное демо · только вымышленные данные</p><h1>Памятка для смены</h1><p>Сравните правила и подготовьте сообщение для команды.</p></div></div>
+      <div id="shift-start" class="panel entry-start"><div class="form-foot"><div><p class="start-kicker">Старая и новая редакции</p><p class="start-note">Откройте тексты правил ниже, если хотите их изменить.</p></div><div class="start-buttons"><button id="analyze" type="button" class="btn primary editor-only">Сравнить правила</button></div></div><details class="start-meta"><summary>Настройки проверки</summary><div class="field"><label for="data-type">Тип данных</label><select id="data-type"><option value="demo">Учебные, вымышленные</option></select></div><span id="doc-count" class="inline-note"></span></details></div>
+      <details class="panel" id="unified-start" aria-label="Учебная очередь"><summary>Учебная очередь</summary><div class="scenario-tools">
+<p>Заявки сохраняются только в браузере. Они не попадают в рабочие системы.</p>
+<div class="button-row"><button type="button" class="btn secondary editor-only" data-queue-demo="L">Заявка по лимиту</button><button type="button" class="btn secondary editor-only" data-queue-demo="K">Заявка на проверку личности</button></div>
 <p id="queue-count" class="detail"></p></div></details>
 <dialog id="queue-dialog" class="panel draft-sheet" aria-labelledby="queue-title">
 <h2 id="queue-title">Черновик очереди ДЗ-3</h2><p>Локальная репетиция, в Google Sheets ничего не отправлено.</p>
@@ -207,7 +244,7 @@ textarea{border-color:#bdcbc1;scroll-margin-top:16px}
       <div class="steps"><div><b>1</b><span>Сравнить редакции</span></div><i></i><div><b>2</b><span>Проверить цитаты</span></div><i></i><div><b>3</b><span>Подготовить сообщение</span></div></div>
       <div class="panel form-panel"><div class="panel-title"><div><h2>Тексты правил</h2><p>Можно заменить оба текста своими учебными примерами.</p></div><button class="btn text-btn editor-only" id="restore-example" type="button">Восстановить пример</button></div><div class="form-grid"><div class="field"><label for="old-policy">Старая редакция</label><textarea id="old-policy" spellcheck="false" rows="7"></textarea></div><div class="field"><label for="new-policy">Новая редакция</label><textarea id="new-policy" spellcheck="false" rows="7"></textarea></div></div></div>
       <div id="results-empty" class="empty-results"><div class="empty-icon">⌁</div><h2>Результата пока нет</h2><p>Сравните правила, чтобы открыть черновик памятки.</p></div>
-      <section id="results" hidden><div class="result-top"><div><div class="eyebrow">02 / Результат последней проверки</div><h2 id="result-heading" tabindex="-1">Что изменилось</h2><p id="result-meta"></p></div></div><section id="shift-overview" aria-label="Изменения в регламенте"></section><dialog id="shift-draft" class="panel draft-sheet" aria-labelledby="shift-title" hidden><div id="draft-context" class="step-label"></div><h2 id="shift-title" tabindex="-1">Черновик для чата смены</h2><p class="detail" id="draft-guidance"></p><label for="shift-text">Сообщение команде</label><textarea id="shift-text" rows="8"></textarea><div class="button-row"><button type="button" class="btn primary" id="shift-copy">Скопировать текст</button><button type="button" class="btn secondary" id="shift-close">Закрыть черновик</button></div><p class="detail">Ничего не отправляется автоматически. Заявка редактору базы знаний здесь не создаётся.</p><p id="shift-status" role="status"></p></dialog><details class="run-summary"><summary>Сводка последней проверки</summary><section class="panel" aria-label="Итоги проверки"><div class="panel-title"><h2>Итоги проверки</h2><button id="download-report" type="button" class="btn secondary">Выгрузить CSV</button></div><div id="summary-cards" class="kpi-grid compact"></div></section></details><p class="method-note">Подсветка строится по тексту и числовым значениям. Это детерминированные правила, не LLM-вывод и не доказательство юридического противоречия. Решение принимает сотрудник.</p></section>
+      <section id="results" hidden><div class="result-top"><div><h2 id="result-heading" tabindex="-1">Что изменилось</h2><p id="result-meta"></p></div></div><section id="shift-overview" aria-label="Изменения в регламенте"></section><dialog id="shift-draft" class="panel draft-sheet" aria-labelledby="shift-title" hidden><div id="draft-context" class="step-label"></div><h2 id="shift-title" tabindex="-1">Черновик для чата смены</h2><p class="detail" id="draft-guidance"></p><label for="shift-text">Сообщение команде</label><textarea id="shift-text" rows="8"></textarea><div class="button-row"><button type="button" class="btn primary" id="shift-copy">Скопировать текст</button><button type="button" class="btn secondary" id="shift-close">Закрыть черновик</button></div><p class="detail">Ничего не отправляется автоматически. Заявка редактору базы знаний здесь не создаётся.</p><p id="shift-status" role="status"></p></dialog><details class="run-summary"><summary>Сводка последней проверки</summary><section class="panel" aria-label="Итоги проверки"><div class="panel-title"><h2>Итоги проверки</h2><button id="download-report" type="button" class="btn secondary">Выгрузить CSV</button></div><div id="summary-cards" class="kpi-grid compact"></div></section></details><p class="method-note">Подсветка строится по тексту и числовым значениям. Это детерминированные правила, не LLM-вывод и не доказательство юридического противоречия. Решение принимает сотрудник.</p></section>
     </section>
     <section id="view-documents" class="view" hidden><div class="heading"><div><div class="eyebrow">02 / Данные</div><h1>База инструкций</h1><p>Здесь хранятся документы, по которым выполняется проверка.</p></div><span class="pill">Хранение в браузере</span></div><section class="panel kb-manual-panel" aria-labelledby="kb-import-title">
 <style>
@@ -631,6 +668,7 @@ function initCaseUI(root){
    }
    passportDrafts.set(key,fields);
    markPassportDraft(passport,index);
+   updateNextActions();
  });
 }
 
@@ -716,26 +754,75 @@ function renderShift(run){
  const cards=run.changes.map((c,index)=>{
    const items=run.findings.filter(f=>matchesChange(f,c));
    const done=items.filter(f=>isSettled(f.status)).length;
-   const stale=items.filter(f=>f.status==='outdated').length;
-   const todo=items.length-done;
-   const source='<header class="change-header"><span class="step-label">1. Изменение '+(index+1)+' из '+run.changes.length+'</span><h3 id="change-title-'+index+'">Что изменилось</h3><div class="shift-diff"><div><strong>Было</strong>'+esc(c.old||'Правила не было')+'</div><div><strong>Стало</strong>'+esc(c.updated||'Строка удалена')+'</div></div><p class="detail source-note">Источник: редакции регламента, сохранённые в этом запуске.</p></header>';
+   const source='<header class="change-header"><h3 id="change-title-'+index+'">Было и стало</h3><div class="shift-diff"><div><strong>Было</strong>'+esc(c.old||'Правила не было')+'</div><div><strong>Стало</strong>'+esc(c.updated||'Строка удалена')+'</div></div><p class="detail source-note">Источник: редакции регламента, сохранённые в этом запуске.</p></header>';
    const meter=items.length?'<div class="review-meter"><p class="review-progress">Проверено '+done+' из '+items.length+'</p><progress value="'+done+'" max="'+items.length+'" aria-label="Проверенные находки для изменения '+(index+1)+'"></progress></div>':'';
    const evidence='<section class="evidence-step"><span class="step-label">2. Проверка инструкций</span><h4>Какие материалы нужно изменить?</h4>'+meter+(items.length?items.map(findingHTML).join(''):'<p class="detail">Подходящих цитат не найдено. Проверьте остальные инструкции вручную, если они важны для смены.</p>')+'</section>';
-   const desc=!c.updated?'Строка удалена. Новый порядок не указан: поясните его команде вручную.':(passportMissing(c.passport).length?'Сначала уточните условия из паспорта. Пока доступен только черновик для уточнения. ':'В предупреждение попадут только помеченные вами устаревшие материалы: '+stale+'. '+(todo?'Непроверенных: '+todo+'. Их не включаем. ':''))+'База знаний не изменится. Отправка сообщения вручную.';
-   const act='<footer class="draft-step"><span class="step-label">Памятка для смены</span><p class="detail" id="shift-gate-'+index+'">'+desc+'</p><button class="btn primary" type="button" data-shift="'+index+'" aria-haspopup="dialog" aria-describedby="shift-gate-'+index+'" '+(!c.updated?'disabled':'')+'>Подготовить сообщение для смены</button></footer>';
-   return '<article class="panel change-card" aria-labelledby="change-title-'+index+'">'+source+act+passportHTML(run,c,index)+caseHTML(run,c,index)+evidence+rehearsalButton(run,c,items,index)+'</article>';
+   const act='<div class="draft-step next-action">'+(run.changes.length>1?'<span class="step-label">Изменение '+(index+1)+' из '+run.changes.length+'</span>':'')+'<button class="btn primary" type="button" data-shift="'+index+'" aria-describedby="shift-gate-'+index+'"></button><p class="detail" id="shift-gate-'+index+'"></p></div>';
+   return '<article class="panel change-card" aria-label="Изменение '+(index+1)+' из '+run.changes.length+'. '+esc((c.updated||c.old||'').slice(0,100))+'">'+act+source+passportHTML(run,c,index)+caseHTML(run,c,index)+evidence+rehearsalButton(run,c,items,index)+'</article>';
  });
  root.innerHTML='<div class="shift-changes">'+cards.join('')+'</div>';
  restorePassportDrafts(root,run);
+ updateNextActions();
  const unmatched=run.findings.filter(f=>!run.changes.some(c=>matchesChange(f,c)));
  if(unmatched.length)root.insertAdjacentHTML('beforeend','<section class="panel"><h3>Находки без установленного изменения</h3><p>В памятку не включаем: у этих сохранённых записей нет надёжной связи с изменением.</p>'+unmatched.map(findingHTML).join('')+'</section>');
 }
 function pendingDraftReason(run,index){
  if(!run)return 'Сначала запустите проверку.';
  try{if(staleStorage())return staleTabMessage;}catch{return 'Хранилище недоступно. Не удалось сверить текущую памятку.';}
+ if(role!=='editor'&&(passportMissing(change.passport).length||passportDrafts.has(passportDraftKey(run,index))))
+   return {text:'',hint:'Для уточнения условий переключитесь в режим редактора.'};
  if(el('old-policy').value.trim()!==run.oldPolicy||el('new-policy').value.trim()!==run.newPolicy)return 'Редакции изменились. Запустите проверку снова.';
  if(passportDrafts.has(passportDraftKey(run,index)))return 'Сохраните изменения в паспорте перед копированием.';
  return '';
+}
+function nextAction(run,index){
+ const change=run?.changes[index];
+ if(!change?.updated)return {text:'',hint:'Правило удалено. Новый порядок не указан.'};
+ try{if(staleStorage())return {text:'Обновить страницу',hint:staleTabMessage,kind:'reload'};}
+ catch{return {text:'',hint:'Хранилище недоступно. Не удалось сверить памятку.'};}
+ if(el('old-policy').value.trim()!==run.oldPolicy||el('new-policy').value.trim()!==run.newPolicy)
+   return role==='editor'?{text:'Сравнить заново',hint:'Текст правила изменился.',kind:'compare'}:{text:'',hint:'Для повторной проверки переключитесь в режим редактора.'};
+ if(passportDrafts.has(passportDraftKey(run,index)))
+   return {text:'Проверить и сохранить условия',hint:'В условиях есть несохранённые правки.',kind:'field',field:'submit'};
+ const p=change.passport||{};
+ const fields=[
+  [!validEffective(p.effective),'Уточнить дату и время','effective'],
+  [!validZone(p.zone),'Уточнить часовой пояс','zone'],
+  [!hasFact(p.scope),'Уточнить область действия','scope'],
+  [!hasFact(p.transition),'Уточнить переход и исключения','transition'],
+  [!hasFact(p.source),'Уточнить источник','source']
+ ];
+ const missing=fields.find(([need])=>need);
+ return missing?{text:missing[1],hint:'Это условие нужно для памятки.',kind:'field',field:missing[2]}:
+   {text:'Открыть памятку',hint:'Проверьте текст перед копированием.',kind:'draft'};
+}
+function updateNextActions(){
+ const run=latest();
+ for(const button of el('shift-overview').querySelectorAll('[data-shift]')){
+   const index=Number(button.dataset.shift),action=nextAction(run,index);
+   button.hidden=!action.text;button.textContent=action.text;
+   if(action.kind==='draft')button.setAttribute('aria-haspopup','dialog');
+   else button.removeAttribute('aria-haspopup');
+   const hint=el('shift-gate-'+index);if(hint)hint.textContent=action.hint;
+ }
+}
+function followNextAction(index){
+ const action=nextAction(latest(),index);
+ if(action.kind==='draft'){openDraft(index);return;}
+ if(action.kind==='compare'){
+   if(passportDrafts.size&&!confirm('Начать новую проверку? Несохранённые изменения условий будут потеряны.'))return;
+   el('analyze').click();return;
+ }
+ if(action.kind==='reload'){
+   if(confirm('Обновить страницу? Несохранённые изменения в этой вкладке будут потеряны.'))location.reload();
+   return;
+ }
+ if(action.kind==='field'){
+   const summary=el('passport-'+index),form=summary?.parentElement.querySelector('form');
+   if(!form)return;
+   summary.parentElement.open=true;
+   form.querySelector(action.field==='submit'?'button[type=submit]':'[name="'+action.field+'"]')?.focus();
+ }
 }
 function openDraft(index){
  const run=latest();const change=run?.changes[index];
@@ -833,6 +920,7 @@ function loadRehearsal(code){
  }
  if(!existing&&!saveAction(s=>s.documents.push({id,title:f.title,body:f.old,origin:'demo',createdAt:now()}),'document_created',id))return;
  el('old-policy').value=f.old;el('new-policy').value=f.updated;el('data-type').value='demo';
+ updateNextActions();
  notice('Учебный пример загружен. Запустите проверку и отметьте найденную инструкцию как устаревшую.');
  el('analyze').focus();
 }
@@ -974,6 +1062,8 @@ function fillStoredPolicies(){
  el('new-policy').value=prev?.newPolicy??EXAMPLE_NEW;
 }
 function initialize(){
+ ['old-policy','new-policy'].forEach(id=>el(id).addEventListener('input',updateNextActions));
+ window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)updateNextActions();});
 el('kb-manual').addEventListener('submit',onManualKnowledge);el('kb-manual').addEventListener('input',resetKnowledgePreview);el('kb-version-list').addEventListener('click',e=>{const b=e.target.closest('[data-kb-active]');if(b&&!b.disabled)activateKnowledgeVersion(b.dataset.kbActive);});el('kb-file').addEventListener('change',onKnowledgeFile);el('kb-confirm').addEventListener('click',commitKnowledgePreview);el('kb-cancel').addEventListener('click',()=>{resetKnowledgePreview();el('kb-file').value='';el('kb-status').textContent='Импорт отменён.';});el('role').addEventListener('change',resetKnowledgePreview);
 initCaseUI(el('shift-overview'));
 el('shift-overview').addEventListener('submit',handlePassportSubmit);
@@ -984,8 +1074,22 @@ el('shift-overview').addEventListener('click',e=>{
  if(savePassport(index,{...PASSPORT_DEMO},true)){const node=el('passport-'+index);node.parentElement.open=true;node.focus({preventScroll:true});notice('Вымышленные условия сохранены. Теперь можно открыть памятку.');}
 });
 
-el('shift-overview').addEventListener('click' ,e=>{const b=e.target.closest('[data-shift]');if(b&&!b.disabled)openDraft(Number(b.dataset.shift));});el('shift-copy').addEventListener('click',copyDraft);el('shift-close').addEventListener('click',()=>closeDraft(true));el('shift-draft').addEventListener('cancel',event=>{event.preventDefault();closeDraft(true);});fillStoredPolicies();document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));el('role').addEventListener('change',e=>{role=e.target.value;renderAll();notice(role==='viewer'?'Режим наблюдателя: редактирование отключено в интерфейсе. Это не серверная авторизация.':'Режим редактора: можно сохранять данные.','warning');});el('analyze').addEventListener('click',submitAnalysis);el('restore-example').addEventListener('click',()=>{if(role!=='editor')return;el('old-policy').value=EXAMPLE_OLD;el('new-policy').value=EXAMPLE_NEW;notice('Учебный пример подставлен в форму; пока ничего не сохранено.');});el('add-document').addEventListener('click',addDocument);el('documents-list').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b||role!=='editor')return;const id=b.dataset.delete;if(store.documents.some(d=>d.id===id&&d.kbLifecycle))return;if(!confirm('Удалить документ из базы? Сохранённые отчёты останутся неизменными.'))return;if(saveAction(s=>{s.documents=s.documents.filter(d=>d.id!==id);},'document_deleted',id))notice('Документ удалён из текущей базы.');});el('shift-overview').addEventListener('click',e=>{const b=e.target.closest('[data-review]');if(!b||role!=='editor'||b.disabled)return;const {review:id,status}=b.dataset;review(id,status);const buttons=el('shift-overview').querySelectorAll('[data-review]');Array.from(buttons).find(x=>x.dataset.review===id&&x.dataset.status===status)?.focus({preventScroll:true});});el('download-report').addEventListener('click',exportCSV);el('verify-metrics').addEventListener('click',verify);el('export-json').addEventListener('click',()=>{exportFile(JSON.stringify(store,null,2),'ruleshift-data.json','application/json');notice('JSON с исходными записями выгружен.');});el('simulate-failure').addEventListener('change',e=>{failMode=e.target.checked;notice(failMode?'Включена имитация сбоя: новые записи будут отклоняться.':'Имитация сбоя выключена.','warning');});el('reset-data').addEventListener('click',resetDemo);el('restore-docs').addEventListener('click',()=>{if(role!=='editor'||!confirm('Вернуть пять демонстрационных инструкций? Остальные документы сохранятся.'))return;if(saveAction(s=>{for(const d of seed().documents){if(!s.documents.some(x=>x.id===d.id))s.documents.push(d)}},'demo_docs_restored','seed'))notice('Стартовый набор восстановлен.');});el('import-trigger').addEventListener('click',()=>el('import-json').click());el('import-json').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importJSON(file);e.target.value='';});renderAll();setView('analysis');rehearsalCount();}
+el('shift-overview').addEventListener('click' ,e=>{const b=e.target.closest('[data-shift]');if(b&&!b.disabled)followNextAction(Number(b.dataset.shift));});el('shift-copy').addEventListener('click',copyDraft);el('shift-close').addEventListener('click',()=>closeDraft(true));el('shift-draft').addEventListener('cancel',event=>{event.preventDefault();closeDraft(true);});fillStoredPolicies();document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));el('role').addEventListener('change',e=>{role=e.target.value;renderAll();notice(role==='viewer'?'Режим наблюдателя: редактирование отключено в интерфейсе. Это не серверная авторизация.':'Режим редактора: можно сохранять данные.','warning');});el('analyze').addEventListener('click',submitAnalysis);el('restore-example').addEventListener('click',()=>{if(role!=='editor')return;el('old-policy').value=EXAMPLE_OLD;el('new-policy').value=EXAMPLE_NEW;updateNextActions();notice('Учебный пример подставлен в форму; пока ничего не сохранено.');});el('add-document').addEventListener('click',addDocument);el('documents-list').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b||role!=='editor')return;const id=b.dataset.delete;if(store.documents.some(d=>d.id===id&&d.kbLifecycle))return;if(!confirm('Удалить документ из базы? Сохранённые отчёты останутся неизменными.'))return;if(saveAction(s=>{s.documents=s.documents.filter(d=>d.id!==id);},'document_deleted',id))notice('Документ удалён из текущей базы.');});el('shift-overview').addEventListener('click',e=>{const b=e.target.closest('[data-review]');if(!b||role!=='editor'||b.disabled)return;const {review:id,status}=b.dataset;review(id,status);const buttons=el('shift-overview').querySelectorAll('[data-review]');Array.from(buttons).find(x=>x.dataset.review===id&&x.dataset.status===status)?.focus({preventScroll:true});});el('download-report').addEventListener('click',exportCSV);el('verify-metrics').addEventListener('click',verify);el('export-json').addEventListener('click',()=>{exportFile(JSON.stringify(store,null,2),'ruleshift-data.json','application/json');notice('JSON с исходными записями выгружен.');});el('simulate-failure').addEventListener('change',e=>{failMode=e.target.checked;notice(failMode?'Включена имитация сбоя: новые записи будут отклоняться.':'Имитация сбоя выключена.','warning');});el('reset-data').addEventListener('click',resetDemo);el('restore-docs').addEventListener('click',()=>{if(role!=='editor'||!confirm('Вернуть пять демонстрационных инструкций? Остальные документы сохранятся.'))return;if(saveAction(s=>{for(const d of seed().documents){if(!s.documents.some(x=>x.id===d.id))s.documents.push(d)}},'demo_docs_restored','seed'))notice('Стартовый набор восстановлен.');});el('import-trigger').addEventListener('click',()=>el('import-json').click());el('import-json').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importJSON(file);e.target.value='';});renderAll();setView('analysis');rehearsalCount();}
 initialize();
+
+const sectionFromURL=()=>location.hash==='#instructions'?'documents':'analysis';
+if(location.hash==='#instructions')setView(sectionFromURL());
+window.addEventListener('hashchange',()=>setView(sectionFromURL()));
+for(const button of document.querySelectorAll('.nav-btn')){
+ button.addEventListener('click',()=>{
+   const v=button.dataset.view;
+   const hash=v==='documents'?'#instructions':'';
+   if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);
+   document.querySelector('#view-'+v+' h1')?.setAttribute('tabindex','-1');
+   document.querySelector('#view-'+v+' h1')?.focus({preventScroll:true});
+ });
+}
+
 })();
 
 </script>

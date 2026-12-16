@@ -13,7 +13,7 @@ def tab(browser,ctx=None):
     p=c.new_page()
     p.on('pageerror',lambda e:print('PAGE ERR',str(e),flush=True))
     p.on('dialog',lambda d:d.accept())
-    p.set_default_timeout(1700)
+    p.set_default_timeout(7000)
     p.goto(url)
     return p
 def api(p):
@@ -26,13 +26,13 @@ if __name__=='__main__':
     click('#analyze'); click('#passport-0');click('[data-pass-demo]');fill('#transition-0','')
     print('After unsaved transition edit Draft disabled?',l('[data-shift]').first.is_disabled(), 'Gate text:',t('#shift-gate-0'),flush=True)
     if l('[data-shift]').first.is_enabled():
-      click('[data-shift]'); print('UNSAVED draft copy enabled',l('#shift-copy').is_enabled(),l('#shift-text').input_value()[:240],flush=True);click('#shift-close')
+      click('[data-shift]'); print('UNSAVED draft copy enabled',l('#shift-copy').is_enabled(),l('#shift-text').input_value()[:240],flush=True);l('#shift-close').click() if l('#shift-draft').is_visible() else None
     p.reload();fill('#new-policy','Самостоятельная отмена оплаченного заказа доступна в течение 10 минут после оплаты.')
     if l('[data-shift]').count() and l('[data-shift]').first.is_enabled():
-      click('[data-shift]'); print('Changed policy, old draft copy enabled',l('#shift-copy').is_enabled(),l('#shift-text').input_value()[:240],flush=True);click('#shift-close')
+      click('[data-shift]'); print('Changed policy, old draft copy enabled',l('#shift-copy').is_enabled(),l('#shift-text').input_value()[:240],flush=True);l('#shift-close').click() if l('#shift-draft').is_visible() else None
     p.reload();click('#passport-0');fill('#scope-0','Только вымышленный заказ');click('[data-status=outdated]');print('Unsaved scope after review:',l('#scope-0').input_value(), flush=True)
     p2=tab(b,p.context);click('[data-view=documents]');fill('#doc-title','Пробная запись');fill('#doc-body','Вымышленный текст.');click('#add-document')
     n=len(st()['documents']);p2.locator('[data-status=dismissed]').first.click();print('Two-tab document before and after second tab review',n,len(st()['documents']),flush=True)
     p3=tab(b);l,click,fill,t,st=api(p3)
-    click('#unified-start summary');click('[data-queue-demo=L]');click('#analyze');click('[data-status=outdated]');click('[data-queue-index]');click('#queue-save');click('#queue-close');click('[data-view=about]');click('#reset-data');p3.reload();print('Reset all, queue',t('#queue-count'),flush=True)
+    click('#unified-start summary');click('[data-queue-demo=L]');click('#analyze');click('[data-status=outdated]');click('[data-queue-index]');click('#queue-save');click('#queue-close');l('.secondary-nav summary').click() if not l('[data-view=about]').is_visible() else None;click('[data-view=about]');click('#reset-data');p3.reload();print('Reset all, queue',t('#queue-count'),flush=True)
     b.close()

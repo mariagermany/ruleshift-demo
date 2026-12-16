@@ -42,3 +42,15 @@ dd{font-weight:700;margin:.1rem 0 0}
 .check input{width:1.2rem;height:1.2rem;flex:none}
 #export{border-top:1px solid #d6ded8}
 @media(min-width:660px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Primary destinations share a compact, touch-friendly pattern. */
+.primary-nav{display:grid;gap:4px}
+.primary-nav .nav-btn,.primary-nav a{display:flex;align-items:center;min-height:44px;padding:7px 10px;border:0;border-radius:9px;background:transparent;color:#d6e8e0;text-align:left;text-decoration:none;font:650 14px/1.25 system-ui,sans-serif}
+.primary-nav [aria-current="page"],.primary-nav .active{color:#17392d;background:#e0f2e8}
+.primary-nav :is(a,button):hover{color:#17392d;background:#edf7f2}
+.primary-nav :is(a,button):focus-visible{outline:3px solid #80d2b0;outline-offset:-3px}
+
+.entry-header{background:#1c372d;color:#eef7f1;display:flex;align-items:center;gap:16px}
+.entry-header .primary-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:auto;margin:0;padding:0}
+.entry-header .primary-nav a{justify-content:center;white-space:nowrap}
+@media(max-width:600px){.entry-header{display:block;padding:7px 12px 5px}.entry-header .primary-nav{width:100%;margin-top:6px}.entry-header .primary-nav a{padding-inline:2px;font-size:13px}}
